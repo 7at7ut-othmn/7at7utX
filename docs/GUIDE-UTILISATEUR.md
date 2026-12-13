@@ -1,0 +1,100 @@
+# Guide d'utilisation de 7at7utX
+
+Ce guide s'adresse aux analystes qui utilisent la version installée de 7at7utX (`7at7utX-Setup.exe`).
+
+## 1. Démarrer
+
+1. Lancez **7at7utX** depuis le menu Démarrer. Le service démarre en local et l'interface s'ouvre dans une fenêtre.
+2. **Premier lancement** : un compte `admin` est créé. Son mot de passe est affiché une fois et écrit dans
+   `%LOCALAPPDATA%\7at7utX\data\PREMIER-DEMARRAGE.txt`. Connectez-vous, changez le mot de passe (page de votre compte),
+   activez si possible la double authentification (TOTP), puis supprimez ce fichier.
+
+> La version installée fonctionne avec ce compte administrateur. La création d'autres comptes analystes depuis
+> l'interface n'est pas encore disponible.
+
+Toutes les données sont dans `%LOCALAPPDATA%\7at7utX\data`. Sauvegardez ce dossier ; il contient les cas, les preuves copiées, les rapports et la clé de signature des rapports.
+
+## 2. Notions
+
+| Notion | Définition |
+|---|---|
+| **Cas** | Un dossier d'investigation isolé, avec son équipe, sa base et son journal d'audit chaîné. |
+| **Preuve** | Un objet ajouté à un cas : image mémoire, collecte (ZIP d'agent ou KAPE), image disque, dossier, journaux. Son empreinte SHA-256 est calculée et vérifiée. |
+| **Artefact** | Un élément extrait d'une preuve : processus, connexion, événement, clé de registre, fichier… |
+| **Constat** | Une conclusion de l'enquête automatique, avec sa certitude et ses preuves. |
+
+## 3. Analyser une image mémoire
+
+1. **Cas › Nouveau cas** : nom, numéro, description.
+2. **Preuves › Ajouter** : choisissez l'image (`.mem`, `.vmem`, `.raw`, `.dmp`, `.lime`).
+   - Un core dump VirtualBox (`.elf`) doit être renommé en `.mem` avant l'import.
+   - Un fichier d'empreintes livré avec l'acquisition (`hash.txt`, `*.md5`, `*.sha1`) est vérifié automatiquement.
+3. Le traitement démarre seul. Comptez quelques minutes pour une image de 2 à 8 Go.
+4. Ouvrez l'onglet **Résultat** :
+   - la réponse en clair (« Oui, ce poste a été piraté » / « Aucun signe de piratage ») ;
+   - ce qui a été établi, avec la certitude et, si besoin, pourquoi c'est « à confirmer » ;
+   - les actions à mener, triées : urgent, important, conseil.
+5. **Analyse détaillée** : le raisonnement complet de l'enquête automatique et sa contre-expertise.
+
+> **Important.** Lisez aussi la liste des processus **suspects**, pas seulement le verdict. Sur des attaques inconnues, un malware peut rester au stade « suspect » (voir [VALIDATION.md](VALIDATION.md)).
+
+### Lire la nature d'un processus
+
+| Nature | Signification | Que faire |
+|---|---|---|
+| Binaire malveillant | Le fichier exécutable appartient à l'attaquant | Supprimer le binaire et sa persistance, bloquer son empreinte |
+| Processus légitime injecté | Un programme Windows porte du code étranger en mémoire | Ne pas supprimer le fichier : redémarrer le processus ou le poste, traiter l'implant à la source |
+| Chargeur | A lancé un processus malveillant | Remonter à l'origine (document, script, tâche) |
+| Lancé par le malware | Enfant d'un processus malveillant | Vérifier ce qu'il a fait (commandes, fichiers) |
+| Application exploitée | Point d'entrée de l'attaque | Corriger la vulnérabilité, vérifier les autres postes |
+| Anomalie à confirmer | Indice isolé | Vérifier manuellement avant de conclure |
+
+La confiance (0 à 100 %) monte avec les preuves directes (famille identifiée, code injecté, C2) et baisse pour ce qui n'est que déduit.
+
+## 4. Analyser une collecte disque
+
+- **Collecte d'agent ou KAPE** : importez le ZIP ou le dossier de sortie. Les journaux de copie KAPE (`_CopyLog.csv`) sont vérifiés.
+- **Image disque E01 / raw** : choisissez un profil (`quick`, `triage`, `full`) ou des cibles KAPE (`KapeTriage`, `!SANS_Triage`…).
+- Les artefacts apparaissent dans **Artefacts** (arbre par catégorie, recherche plein texte), **Timeline** (histogramme cliquable) et **Enquête**.
+
+## 5. Chasser
+
+- **Chasse avancée** : lancez les 38 hypothèses prêtes à l'emploi, ou écrivez vos requêtes en [7QL](7QL.md).
+  ```
+  processus | where Path ~ "\\appdata\\" and ParentName = "explorer.exe" | fields PID, Name, Path, CommandLine
+  ```
+- **IOC & YARA** : collez vos indicateurs (une IOC par ligne, formes « défangées » acceptées : `evil[.]com`, `hxxp`).
+- **Détection** : règles Sigma (mise à jour du paquet SigmaHQ en un clic) et détections heuristiques.
+- **Palette de commandes** : `Ctrl+K`.
+
+## 6. Produire le rapport
+
+**Rapport › Générer** : HTML, PDF ou Word.
+
+- Le rapport d'incident (images mémoire) comporte 7 parties : synthèse, processus malveillants, réseau, persistance et code injecté, chronologie, IOC et ATT&CK, recommandations.
+- Il commence par un **résumé en clair pour la direction** et se termine par les commandes permettant de reproduire chaque constat.
+- Il est **signé** (Ed25519). Son empreinte est consignée dans le journal d'audit du cas.
+- Les IOC sont aussi exportés en CSV ; le cas peut être exporté en STIX 2.1, MISP, JSON ou super-timeline.
+
+## 7. Suivi et traçabilité
+
+- **Équipe du cas** : les rôles *responsable*, *analyste* et *lecteur* existent par cas ; ils servent dès que plusieurs comptes sont présents.
+- **Commentaires et checklist** par cas.
+- **Actions de réponse** de l'agent (isolement, arrêt de processus, quarantaine) : validées par un second analyste.
+- **Audit** : toute modification est chaînée par hash ; toute consultation est journalisée (utilisateur, IP).
+
+## 8. Bonnes pratiques
+
+- Travaillez sur une **copie** des preuves originales ; conservez l'original et son empreinte.
+- Analysez sur un poste dédié, idéalement hors réseau.
+- Ne publiez pas un rapport sans avoir relu les constats « à confirmer ».
+- Sauvegardez régulièrement `%LOCALAPPDATA%\7at7utX\data`.
+
+## 9. Dépannage
+
+| Symptôme | Cause probable | Solution |
+|---|---|---|
+| « Image mémoire Windows non reconnue » | Symboles du noyau introuvables (poste hors ligne, ancienne version de Windows) | Télécharger le pack de symboles Volatility et définir la variable d'environnement `VIGIE_VOL_SYMBOLS` vers son dossier |
+| Un `.elf` est traité comme une image disque | Format VirtualBox non reconnu | Renommer le fichier en `.mem` |
+| La fenêtre ne s'ouvre pas | Microsoft Edge WebView2 absent | Installer « Microsoft Edge WebView2 Runtime » |
+| Export PDF impossible | Edge ou Chrome introuvable | Ouvrir le rapport HTML et l'imprimer en PDF |
