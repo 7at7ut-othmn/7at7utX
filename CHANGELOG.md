@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.1.1 — 13 décembre 2026
+- **Mot de passe initial copiable** : carte « Premier démarrage » sur la page de connexion (boutons Copier et Remplir automatiquement), visible uniquement sur le poste local.
+- **Changement de mot de passe obligatoire** à la première connexion ; le mot de passe provisoire et `PREMIER-DEMARRAGE.txt` sont ensuite supprimés.
+- **Barre d'avancement de 0 à 100 %** à l'import d'une preuve : envoi du fichier (avec temps restant), puis analyse étape par étape jusqu'à « terminée ».
+
 ## 0.1.0 — 13 décembre 2026
 - **Nature et confiance par processus** : binaire malveillant, processus légitime injecté, chargeur, lancé par le malware, application exploitée, anomalie à confirmer, avec un niveau de confiance.
 - **Détection comportementale du code chargé sans fichier** : DLL réflexive (image PE complète en mémoire privée), stubs de chargeur réflectif, en-tête PE effacé. Nouvelle chasse MEM-014 (ATT&CK T1620).

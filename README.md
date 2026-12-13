@@ -61,8 +61,9 @@ Plateforme d'investigation numérique (DFIR) hors-ligne pour Windows : analyse d
 ## Premier démarrage
 
 1. Ouvrez **7at7utX** depuis le menu Démarrer : l'interface s'ouvre dans une fenêtre, sans navigateur.
-2. Au premier lancement, un compte **admin** est créé. Son mot de passe est affiché **une seule fois** et écrit dans `%LOCALAPPDATA%\7at7utX\data\PREMIER-DEMARRAGE.txt`. Changez-le, puis supprimez ce fichier.
-3. Créez un **cas**, ajoutez une **preuve** (par exemple une image mémoire `.mem`), et laissez le traitement se faire.
+2. Au premier lancement, un compte **admin** est créé avec un mot de passe provisoire. La page de connexion l'affiche dans la carte **Premier démarrage**, avec un bouton **Copier** et un bouton **Remplir automatiquement**. Cette carte n'apparaît que sur le poste où tourne 7at7utX.
+   À la première connexion, vous devez choisir votre propre mot de passe (12 caractères minimum). Le mot de passe provisoire et le fichier `%LOCALAPPDATA%\7at7utX\data\PREMIER-DEMARRAGE.txt` sont alors supprimés.
+3. Créez un **cas**, ajoutez une **preuve** (par exemple une image mémoire `.mem`), et laissez le traitement se faire. Une barre de 0 à 100 % suit l'envoi du fichier puis l'analyse, étape par étape, jusqu'à « terminée ».
 4. L'onglet **Résultat** donne la réponse ; l'onglet **Rapport** produit le rapport d'incident.
 
 Les données (cas, bases, rapports) sont dans `%LOCALAPPDATA%\7at7utX\data`. Sauvegardez ce dossier.

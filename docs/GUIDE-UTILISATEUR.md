@@ -5,9 +5,14 @@ Ce guide s'adresse aux analystes qui utilisent la version installée de 7at7utX 
 ## 1. Démarrer
 
 1. Lancez **7at7utX** depuis le menu Démarrer. Le service démarre en local et l'interface s'ouvre dans une fenêtre.
-2. **Premier lancement** : un compte `admin` est créé. Son mot de passe est affiché une fois et écrit dans
-   `%LOCALAPPDATA%\7at7utX\data\PREMIER-DEMARRAGE.txt`. Connectez-vous, changez le mot de passe (page de votre compte),
-   activez si possible la double authentification (TOTP), puis supprimez ce fichier.
+2. **Premier lancement** : un compte `admin` est créé avec un mot de passe provisoire.
+   - La page de connexion affiche la carte **Premier démarrage** : identifiant et mot de passe, chacun avec un bouton
+     **Copier**, et un bouton **Remplir automatiquement**. Cette carte n'apparaît que sur le poste où tourne 7at7utX.
+   - À la première connexion, un écran impose de choisir votre mot de passe (12 caractères minimum, à confirmer).
+     Rien d'autre n'est accessible avant ce changement.
+   - Ensuite, le mot de passe provisoire ne fonctionne plus et le fichier
+     `%LOCALAPPDATA%\7at7utX\data\PREMIER-DEMARRAGE.txt` est supprimé automatiquement.
+   - Activez si possible la double authentification (TOTP) depuis la page de votre compte.
 
 > La version installée fonctionne avec ce compte administrateur. La création d'autres comptes analystes depuis
 > l'interface n'est pas encore disponible.
@@ -30,6 +35,9 @@ Toutes les données sont dans `%LOCALAPPDATA%\7at7utX\data`. Sauvegardez ce doss
    - Un core dump VirtualBox (`.elf`) doit être renommé en `.mem` avant l'import.
    - Un fichier d'empreintes livré avec l'acquisition (`hash.txt`, `*.md5`, `*.sha1`) est vérifié automatiquement.
 3. Le traitement démarre seul. Comptez quelques minutes pour une image de 2 à 8 Go.
+   - Pendant l'envoi, une barre de 0 à 100 % indique l'avancement et le temps restant, puis la vérification de l'empreinte.
+   - Pendant l'analyse, chaque preuve a sa barre avec l'étape en cours (par exemple « analyses Volatility : 7/13 »).
+     Elle affiche « 100 % — terminée » en vert à la fin, ou passe en rouge en cas d'échec.
 4. Ouvrez l'onglet **Résultat** :
    - la réponse en clair (« Oui, ce poste a été piraté » / « Aucun signe de piratage ») ;
    - ce qui a été établi, avec la certitude et, si besoin, pourquoi c'est « à confirmer » ;
