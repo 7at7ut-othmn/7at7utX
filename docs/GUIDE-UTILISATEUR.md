@@ -65,8 +65,14 @@ La confiance (0 à 100 %) monte avec les preuves directes (famille identifiée, 
 - **Image disque E01 / raw** : choisissez un profil (`quick`, `triage`, `full`) ou des cibles KAPE (`KapeTriage`, `!SANS_Triage`…).
   - Un `.E01` d'un seul fichier peut être **téléversé** directement (profil `triage`).
   - Un E01 en plusieurs segments (`.E02`, `.E03`…) s'importe **par chemin** (champ « Chemin côté serveur »), les segments restant dans le même dossier.
-- **ZIP contenant une image disque** (par exemple un challenge téléchargé) : l'image est détectée et ajoutée comme preuve séparée, puis analysée.
-  Les archives `.7z` ou `.rar` contenues dans le ZIP ne sont pas ouvertes : un message les signale. Extrayez-les avec 7-Zip, puis importez leur contenu.
+- **Archives** (ZIP, 7z, RAR/RAR5, tar, gz, bz2, xz) : téléversez-les telles quelles, le format est reconnu d'après le contenu.
+  - Elles sont ouvertes pendant le traitement, avec une barre « ouverture des archives » ; les archives contenues dans l'archive aussi (3 niveaux).
+  - **Mot de passe** : saisissez-le dans le champ prévu. Un fichier `password.txt` (ou « Password-… ») livré avec l'archive et le mot de passe usuel `infected` sont essayés automatiquement. Si le mot de passe manque, la preuve passe en échec avec la raison ; cliquez sur **Retraiter** pour le saisir. Il n'est pas conservé après ouverture.
+  - Chaque image disque trouvée devient une preuve séparée, analysée à son tour ; les images mémoire sont analysées dans la collecte.
+  - L'espace disque est vérifié avant chaque extraction : une archive de 2 Go peut occuper 15 Go une fois ouverte.
+  - **RAR protégé par mot de passe** : installez 7-Zip (gratuit). Sans lui, seuls les RAR non protégés s'ouvrent (outil intégré à Windows).
+- **Formats d'image disque** : E01/Ex01, VMDK, VHD, VHDX, VDI, QCOW2, raw (`.dd`, `.img`, `.001`, `.002`… ou sans extension).
+- **Fichier d'hibernation** (`hiberfil.sys`) : non pris en charge par Volatility 3 ; convertissez-le d'abord en image brute.
 - Les artefacts apparaissent dans **Artefacts** (arbre par catégorie, recherche plein texte), **Timeline** (histogramme cliquable) et **Enquête**.
 
 ## 5. Chasser

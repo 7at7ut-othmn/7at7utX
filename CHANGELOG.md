@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 0.1.3 — 14 décembre 2026
+- **Archives** : ZIP, 7z, RAR/RAR5, tar, gz, bz2, xz, y compris protégées par mot de passe et imbriquées (3 niveaux).
+- **Mot de passe** : champ dans l'écran d'import, recherche automatique dans un fichier `password.txt` livré avec l'archive, essai de `infected` ; « Retraiter » le demande en cas d'échec.
+- **Disques virtuels** : VMDK, VHD, VHDX, VDI, QCOW2 ; raw découpé (`.001`, `.002`…) et raw sans extension.
+- **Mémoire** : core dumps VirtualBox/QEMU (`.elf`), VMware (`.vmsn`/`.vmss`) ; reconnaissance par le contenu, même si le fichier est renommé.
+- **Ouverture des archives en arrière-plan**, avec sa barre de progression ; espace disque vérifié avant chaque extraction.
+- La liste des preuves affiche le contenu de chaque archive et la raison d'un échec.
+
 ## 0.1.2 — 14 décembre 2026
 - **Images disque au téléversement** : le bouton « Téléverser » accepte `.E01`, `.Ex01`, `.dd`, `.img`, `.001`.
 - **Image disque dans un ZIP** : elle est détectée, ajoutée comme preuve séparée et analysée (avant : 0 artefact, sans message).

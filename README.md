@@ -124,7 +124,7 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 
 | Source | Contenu exploité |
 |---|---|
-| Image mémoire Windows (`.mem`, `.vmem`, `.raw`, `.dmp`, `.lime`) | Processus, injections, réseau, familles, configuration C2, handles, services |
+| Image mémoire Windows (`.mem`, `.vmem`, `.raw`, `.dmp`, `.lime`, core dump VirtualBox/QEMU `.elf`, VMware `.vmsn`/`.vmss`) | Processus, injections, réseau, familles, configuration C2, handles, services |
 | Journaux `.evtx` | Connexions, services, tâches, PowerShell 4103/4104, Sysmon, Defender… |
 | Registre (SYSTEM, SOFTWARE, SAM, NTUSER.DAT, Amcache…) | ShimCache, Amcache, BAM, UserAssist, USB, persistance, MRU |
 | `$MFT`, `$UsnJrnl`, Prefetch, LNK, Jump Lists, Corbeille | Fichiers (y compris supprimés), exécutions, timestomping, chiffrement de masse |
@@ -133,7 +133,8 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 | Messagerie (`.eml`, `.msg`, `.mbox`, `.pst`) | Chaîne Received, SPF/DKIM/DMARC, pièces jointes, hameçonnage |
 | Serveurs web (Apache, IIS, nginx, Tomcat) | sqlmap, injection de commande, webshells |
 | Linux, macOS, Microsoft 365, Entra ID, Google Workspace | Connexions, persistance, règles de boîte, consentements OAuth |
-| Images disque E01 / raw | Extraction par profil ou par cibles KAPE ; téléversement direct d'un `.E01`, détection d'une image disque dans un ZIP |
+| Images disque : E01/Ex01, VMDK, VHD, VHDX, VDI, QCOW2, raw (`.dd`, `.img`, `.001` découpé, ou sans extension) | Extraction par profil ou par cibles KAPE |
+| Archives : ZIP, 7z, RAR/RAR5, tar, gz, bz2, xz — protégées par mot de passe et imbriquées comprises | Ouvertes automatiquement ; les images mémoire et disque qu'elles contiennent sont analysées |
 
 ## Sécurité et garanties forensiques
 
