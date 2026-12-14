@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.1.2 — 14 décembre 2026
+- **Images disque au téléversement** : le bouton « Téléverser » accepte `.E01`, `.Ex01`, `.dd`, `.img`, `.001`.
+- **Image disque dans un ZIP** : elle est détectée, ajoutée comme preuve séparée et analysée (avant : 0 artefact, sans message).
+- **Archives `.7z` / `.rar` dans un ZIP** : signalées au lieu d'être ignorées.
+- **Image disque illisible** : message clair, sans laisser de preuve vide dans le cas.
+
 ## 0.1.1 — 13 décembre 2026
 - **Mot de passe initial copiable** : carte « Premier démarrage » sur la page de connexion (boutons Copier et Remplir automatiquement), visible uniquement sur le poste local.
 - **Changement de mot de passe obligatoire** à la première connexion ; le mot de passe provisoire et `PREMIER-DEMARRAGE.txt` sont ensuite supprimés.

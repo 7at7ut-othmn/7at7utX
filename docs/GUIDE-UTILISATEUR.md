@@ -63,6 +63,10 @@ La confiance (0 à 100 %) monte avec les preuves directes (famille identifiée, 
 
 - **Collecte d'agent ou KAPE** : importez le ZIP ou le dossier de sortie. Les journaux de copie KAPE (`_CopyLog.csv`) sont vérifiés.
 - **Image disque E01 / raw** : choisissez un profil (`quick`, `triage`, `full`) ou des cibles KAPE (`KapeTriage`, `!SANS_Triage`…).
+  - Un `.E01` d'un seul fichier peut être **téléversé** directement (profil `triage`).
+  - Un E01 en plusieurs segments (`.E02`, `.E03`…) s'importe **par chemin** (champ « Chemin côté serveur »), les segments restant dans le même dossier.
+- **ZIP contenant une image disque** (par exemple un challenge téléchargé) : l'image est détectée et ajoutée comme preuve séparée, puis analysée.
+  Les archives `.7z` ou `.rar` contenues dans le ZIP ne sont pas ouvertes : un message les signale. Extrayez-les avec 7-Zip, puis importez leur contenu.
 - Les artefacts apparaissent dans **Artefacts** (arbre par catégorie, recherche plein texte), **Timeline** (histogramme cliquable) et **Enquête**.
 
 ## 5. Chasser

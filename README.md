@@ -133,7 +133,7 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 | Messagerie (`.eml`, `.msg`, `.mbox`, `.pst`) | Chaîne Received, SPF/DKIM/DMARC, pièces jointes, hameçonnage |
 | Serveurs web (Apache, IIS, nginx, Tomcat) | sqlmap, injection de commande, webshells |
 | Linux, macOS, Microsoft 365, Entra ID, Google Workspace | Connexions, persistance, règles de boîte, consentements OAuth |
-| Images disque E01 / raw | Extraction par profil ou par cibles KAPE |
+| Images disque E01 / raw | Extraction par profil ou par cibles KAPE ; téléversement direct d'un `.E01`, détection d'une image disque dans un ZIP |
 
 ## Sécurité et garanties forensiques
 
