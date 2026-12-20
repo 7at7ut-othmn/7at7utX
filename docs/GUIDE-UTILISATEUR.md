@@ -100,7 +100,7 @@ La confiance (0 à 100 %) monte avec les preuves directes (famille identifiée, 
 
 ## 5. Chasser
 
-- **Chasse avancée** : lancez les 48 hypothèses prêtes à l'emploi, ou écrivez vos requêtes en [7QL](7QL.md).
+- **Chasse avancée** : lancez les 51 hypothèses prêtes à l'emploi, ou écrivez vos requêtes en [7QL](7QL.md).
   ```
   processus | where Path ~ "\\appdata\\" and ParentName = "explorer.exe" | fields PID, Name, Path, CommandLine
   ```
