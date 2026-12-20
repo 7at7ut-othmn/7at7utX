@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 0.1.9 — 20 décembre 2026
+- **Programmes détournés séparés du malware** : un programme légitime du système (bash, sh, cmd.exe…) lancé par le malware, sans indice propre, est classé « légitime détourné ». Il reste dans la chaîne d'attaque, en gris sur le schéma, mais n'est plus compté parmi les programmes malveillants.
+- **Indépendance des preuves** : des familles d'artefacts lues dans un même dump (processus, navigateur, fichiers en cache, cron) se complètent sans être indépendantes. Elles pèsent maintenant deux fois moins dans l'indice de résistance que des sources distinctes (mémoire, disque, journaux). Une image mémoire seule mène donc plus souvent à « Compromission probable — à corroborer ».
+- **Scores expliqués** : le rapport distingue l'indice de résistance de chaque constat, la résistance moyenne (avec son minimum et son maximum) et le score de risque du poste.
+- **Rapport d'analyse Linux plus complet** : il affiche les adresses IP, l'utilisateur qui a lancé le programme via sudo, les comptes, les commandes tapées, les tâches cron, les téléchargements et les fichiers modifiés depuis le démarrage.
+- **Programme renommé** : une étape datée explique pourquoi un processus affiche le nouveau chemin de son fichier (`./youtube_downloader.elf` déplacé en `/usr/bin/nettstat`).
+- **Copies identiques** : une image mémoire déjà lue dans une autre preuve du cas (par exemple la même image dans un ZIP) n'est plus relue en double ni signalée comme « non lue ».
+- **Pour en profiter sur un cas existant** : régénérez le rapport. Il n'est pas nécessaire de retraiter les preuves.
+
 ## 0.1.8 — 20 décembre 2026
 - **Mémoire Linux, fichiers retrouvés** : 7at7utX relit les fichiers que Linux garde en mémoire : comptes, cron, sudo, historiques, journaux, navigateur, site web. Il en tire l'adresse de téléchargement du malware, la tâche cron qui le relance et les comptes ajoutés à la main.
 - **Rapport d'incident Linux** : adresses IP, comptes, commandes tapées, téléchargements, connexions et fichiers modifiés. Les plugins cités et les recommandations sont ceux de Linux ; avant, ils portaient des noms Windows.
