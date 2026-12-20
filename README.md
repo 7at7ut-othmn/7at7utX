@@ -67,6 +67,8 @@ Plateforme d'investigation numérique (DFIR) hors-ligne, sous Windows : analyse 
 3. Créez un **cas**, ajoutez une **preuve** (par exemple une image mémoire `.mem`), et laissez le traitement se faire. Une barre de 0 à 100 % suit l'envoi du fichier puis l'analyse, étape par étape, jusqu'à « terminée ».
 4. L'onglet **Résultat** donne la réponse ; l'onglet **Rapport** produit le rapport d'incident.
 
+**Mot de passe oublié ?** Le bouton de la page de connexion affiche un code à usage unique dans votre session Windows et permet de choisir un nouveau mot de passe. Les cas sont conservés.
+
 Les données (cas, bases, rapports) sont dans `%LOCALAPPDATA%\7at7utX\data`. Sauvegardez ce dossier.
 
 Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md).
@@ -147,7 +149,7 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 
 ## Sécurité et garanties forensiques
 
-- **Les preuves ne sont jamais modifiées** : SHA-256 de chaque fichier vérifié à l'import, lecture seule, copies avant lecture des bases et des ruches.
+- **Les preuves ne sont jamais modifiées** : SHA-256 calculé à l'import et comparé aux empreintes d'origine quand elles sont fournies, lecture seule, copies avant lecture des bases et des ruches.
 - **Journal d'audit chaîné par hash** : toute modification a posteriori est détectée ; rapport signé et vérifiable indépendamment.
 - **Comptes protégés** : mots de passe PBKDF2-SHA256, double authentification TOTP, LDAP/AD en option, protection CSRF, interface sans injection HTML.
 - **Droits par cas** et journal des consultations (qui a ouvert quoi, depuis quelle IP).

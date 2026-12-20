@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.1.5 — 20 décembre 2026
+- **Mot de passe oublié** : bouton sur la page de connexion. Un code à usage unique s'ouvre dans la session Windows et permet de choisir un nouveau mot de passe, sans perdre les cas. La double authentification reste demandée si elle est activée.
+- **Empreinte SHA-256 à l'import** : l'écran distingue désormais le calcul de l'empreinte d'une vérification, et le guide explique ce qui est comparé selon le type de preuve.
+
 ## 0.1.4 — 20 décembre 2026
 - **Disques Linux** : ext2/3/4, XFS, Btrfs, LVM et RAID logiciel. Journaux, comptes, SSH, sudo, persistance, paquets, binaires système modifiés.
 - **Mémoire Linux** : processus, connexions, commandes tapées, modules et tables du noyau ; symboles du noyau téléchargés automatiquement quand ils existent.

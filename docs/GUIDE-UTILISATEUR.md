@@ -14,6 +14,15 @@ Ce guide s'adresse aux analystes qui utilisent la version installée de 7at7utX 
      `%LOCALAPPDATA%\7at7utX\data\PREMIER-DEMARRAGE.txt` est supprimé automatiquement.
    - Activez si possible la double authentification (TOTP) depuis la page de votre compte.
 
+### Mot de passe oublié
+
+1. Sur la page de connexion, cliquez sur **Mot de passe oublié ?**, puis sur **Afficher mon code de récupération**.
+2. Un code s'ouvre dans le Bloc-notes. Il est valable 10 minutes, pour une seule utilisation et 5 essais au maximum.
+3. Saisissez le code et votre nouveau mot de passe (12 caractères minimum), puis connectez-vous.
+
+Les cas et les preuves ne sont pas modifiés, et la double authentification reste demandée si elle est activée.
+Toute personne ayant accès à votre session Windows peut utiliser cette fonction : verrouillez votre poste.
+
 > La version installée fonctionne avec ce compte administrateur. La création d'autres comptes analystes depuis
 > l'interface n'est pas encore disponible.
 
@@ -24,9 +33,20 @@ Toutes les données sont dans `%LOCALAPPDATA%\7at7utX\data`. Sauvegardez ce doss
 | Notion | Définition |
 |---|---|
 | **Cas** | Un dossier d'investigation isolé, avec son équipe, sa base et son journal d'audit chaîné. |
-| **Preuve** | Un objet ajouté à un cas : image mémoire, collecte (ZIP d'agent ou KAPE), image disque, dossier, journaux. Son empreinte SHA-256 est calculée et vérifiée. |
+| **Preuve** | Un objet ajouté à un cas : image mémoire, collecte (ZIP d'agent ou KAPE), image disque, dossier, journaux. Son empreinte SHA-256 est calculée et enregistrée (voir [Empreintes](#empreintes-des-preuves)). |
 | **Artefact** | Un élément extrait d'une preuve : processus, connexion, événement, clé de registre, fichier… |
 | **Constat** | Une conclusion de l'enquête automatique, avec sa certitude et ses preuves. |
+
+### Empreintes des preuves
+
+L'empreinte SHA-256 identifie le contenu d'un fichier : un seul octet modifié la change complètement.
+
+| Preuve | Ce qui est fait |
+|---|---|
+| Image mémoire seule | Empreinte calculée et enregistrée. Elle n'est comparée à rien : comparez-la vous-même à celle notée lors de l'acquisition (`Get-FileHash fichier.mem` dans PowerShell). |
+| Collecte de l'agent | Chaque fichier est comparé à l'empreinte relevée sur le poste d'origine. Un écart affiche « ERREUR D'INTEGRITE ». |
+| Archive avec un fichier d'empreintes | Les fichiers sont comparés à ces empreintes. |
+| Disque E01 | Empreinte du fichier calculée à l'import. Pour un cas disque + mémoire, l'analyse complète compare aussi le contenu aux empreintes MD5/SHA-1 de l'E01. |
 
 ## 3. Analyser une image mémoire
 
@@ -34,9 +54,10 @@ Toutes les données sont dans `%LOCALAPPDATA%\7at7utX\data`. Sauvegardez ce doss
 2. **Preuves › Ajouter** : choisissez l'image (`.mem`, `.vmem`, `.raw`, `.dmp`, `.lime`).
    - Les images mémoire **Linux** s'importent de la même façon ; le système est reconnu automatiquement (voir [LINUX.md](LINUX.md)).
    - Les core dumps VirtualBox (`.elf`) et les états VMware (`.vmsn`, `.vmss`) sont acceptés tels quels.
-   - Un fichier d'empreintes livré avec l'acquisition (`hash.txt`, `*.md5`, `*.sha1`) est vérifié automatiquement.
+   - VMware : gardez le `.vmsn` ou `.vmss` avec le `.vmem`, sous le même nom, dans un même ZIP ou dans le même dossier (import par chemin). Sans lui, l'analyse peut échouer ou être incomplète.
+   - Un fichier d'empreintes livré dans la même archive que l'acquisition (`hash.txt`, `*.md5`, `*.sha1`) est vérifié automatiquement.
 3. Le traitement démarre seul. Comptez quelques minutes pour une image de 2 à 8 Go.
-   - Pendant l'envoi, une barre de 0 à 100 % indique l'avancement et le temps restant, puis la vérification de l'empreinte.
+   - Pendant l'envoi, une barre de 0 à 100 % indique l'avancement et le temps restant, puis le calcul de l'empreinte.
    - Pendant l'analyse, chaque preuve a sa barre avec l'étape en cours (par exemple « analyses Volatility : 7/13 »).
      Elle affiche « 100 % — terminée » en vert à la fin, ou passe en rouge en cas d'échec.
 4. Ouvrez l'onglet **Résultat** :
