@@ -31,6 +31,20 @@ Formats : raw, LiME, ELF core, VMware, AVML. Sont extraits : processus (y compri
 | programme déguisé | nom à un caractère d'un outil système (`nettstat`), fichier renommé et déplacé après son lancement, faux thread du noyau |
 | shell inverse, shell lancé par un serveur web, programme temporaire ou sans fichier, bibliothèque injectée | processus, connexions et environnement |
 
+**Fichiers gardés en mémoire.** Linux conserve en mémoire les pages des fichiers récemment lus ou écrits. 7at7utX les relit avec les mêmes analyseurs que pour un disque : `/etc/passwd`, `shadow`, `group`, sudoers, cron, services systemd, `.bash_history`, `auth.log`, journaux systemd, `wtmp`, clés SSH, historique Firefox et Chromium, pages du site web. S'y ajoute la liste des fichiers modifiés depuis le démarrage. Ce que cela permet de signaler :
+
+| Ce qui est signalé | Comment |
+|---|---|
+| origine du malware | l'historique du navigateur contient l'adresse d'où vient le programme déguisé |
+| persistance | une tâche cron ou un service relance un programme signalé en mémoire |
+| compte ajouté à la main | groupe inexistant, mot de passe d'un autre algorithme que celui de la machine, nom de service avec un shell |
+| date falsifiée | `/etc/passwd`, `shadow` ou `group` : date de modification antérieure à la dernière écriture |
+| programme de `/usr/bin` appartenant à un simple utilisateur | propriétaire du fichier |
+
+Cette récupération est partielle par nature : un fichier que Linux n'avait plus en mémoire est absent, et un grand fichier peut être troué. Les programmes ne sont pas copiés par cette étape. L'absence d'un élément ici ne prouve rien.
+
+**Interpréteurs.** Un `sh` lancé par cron pour exécuter un malware est présenté comme « légitime (relais) », pas comme un programme malveillant.
+
 **VMware.** Un `.vmem` de plus de 3 Go ne se lit correctement qu'avec la carte de la mémoire, contenue dans le `.vmsn` ou `.vmss`. Si ce fichier manque, la carte est reconstruite d'après la taille de l'image. Gardez l'extension `.vmem` : c'est elle qui déclenche cette reconstruction.
 
 **Image illisible.** Si la liste des processus ne peut pas être lue, la preuve est marquée en échec et le résultat est « Impossible de conclure », jamais « aucun signe de piratage ».

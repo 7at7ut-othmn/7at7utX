@@ -101,7 +101,7 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 
 ### Chasse et détection
 - **7QL**, langage de chasse en pipeline (dans l'esprit de KQL/SPL), en lecture seule sur tous les artefacts d'un cas — [documentation](docs/7QL.md).
-- **48 hypothèses de chasse** prêtes à l'emploi (injection, persistance, mouvement latéral, accès aux identifiants, exfiltration…), associées à MITRE ATT&CK.
+- **51 hypothèses de chasse** prêtes à l'emploi (injection, persistance, mouvement latéral, accès aux identifiants, exfiltration…), associées à MITRE ATT&CK.
 - **Moteur Sigma** : règles intégrées + paquet SigmaHQ (≈ 2 100 règles Windows) appliqués aux journaux et aux processus issus de la mémoire.
 - **Une trentaine de détections heuristiques** : effacement de journaux, PowerShell encodé, LOLBins, dump de LSASS, suppression des clichés VSS, timestomping…
 - **IOC et YARA** sur tous les fichiers collectés ; chasse sur plusieurs cas.

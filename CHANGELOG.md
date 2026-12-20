@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 0.1.8 — 20 décembre 2026
+- **Mémoire Linux, fichiers retrouvés** : 7at7utX relit les fichiers que Linux garde en mémoire : comptes, cron, sudo, historiques, journaux, navigateur, site web. Il en tire l'adresse de téléchargement du malware, la tâche cron qui le relance et les comptes ajoutés à la main.
+- **Rapport d'incident Linux** : adresses IP, comptes, commandes tapées, téléchargements, connexions et fichiers modifiés. Les plugins cités et les recommandations sont ceux de Linux ; avant, ils portaient des noms Windows.
+- **Indicateurs (IOC) Linux** : chemins, adresses, comptes, tâches cron et empreintes ; la liste était vide.
+- **Moins de faux positifs** : un `sh` lancé par cron est présenté comme un relais légitime. Un shell ouvert puis fermé par le malware est rattaché à celui-ci.
+- **Conclusions** : les traces concordantes d'un même programme renforcent l'indice de robustesse ; tout ce qui vient d'une même image compte pour une seule source.
+- **Pour en profiter sur un cas existant** : retraitez l'image mémoire Linux.
+
 ## 0.1.7 — 20 décembre 2026
 - **Rapports** : ils s'ouvrent dans l'application avec un bouton **Retour** (aussi : Échap, « précédent » de la souris), **Imprimer** et **Télécharger**. Avant, le rapport remplaçait l'application, sans moyen de revenir.
 - **Téléchargements** : ils étaient bloqués sans message dans la fenêtre de l'application (rapports, exports, sauvegardes).
