@@ -32,7 +32,8 @@ Toutes les données sont dans `%LOCALAPPDATA%\7at7utX\data`. Sauvegardez ce doss
 
 1. **Cas › Nouveau cas** : nom, numéro, description.
 2. **Preuves › Ajouter** : choisissez l'image (`.mem`, `.vmem`, `.raw`, `.dmp`, `.lime`).
-   - Un core dump VirtualBox (`.elf`) doit être renommé en `.mem` avant l'import.
+   - Les images mémoire **Linux** s'importent de la même façon ; le système est reconnu automatiquement (voir [LINUX.md](LINUX.md)).
+   - Les core dumps VirtualBox (`.elf`) et les états VMware (`.vmsn`, `.vmss`) sont acceptés tels quels.
    - Un fichier d'empreintes livré avec l'acquisition (`hash.txt`, `*.md5`, `*.sha1`) est vérifié automatiquement.
 3. Le traitement démarre seul. Comptez quelques minutes pour une image de 2 à 8 Go.
    - Pendant l'envoi, une barre de 0 à 100 % indique l'avancement et le temps restant, puis la vérification de l'empreinte.
@@ -72,12 +73,13 @@ La confiance (0 à 100 %) monte avec les preuves directes (famille identifiée, 
   - L'espace disque est vérifié avant chaque extraction : une archive de 2 Go peut occuper 15 Go une fois ouverte.
   - **RAR protégé par mot de passe** : installez 7-Zip (gratuit). Sans lui, seuls les RAR non protégés s'ouvrent (outil intégré à Windows).
 - **Formats d'image disque** : E01/Ex01, VMDK, VHD, VHDX, VDI, QCOW2, raw (`.dd`, `.img`, `.001`, `.002`… ou sans extension).
+- **Disques Linux** (ext2/3/4, XFS, Btrfs, LVM, RAID logiciel) : même import ; les volumes sont remis à leur place automatiquement. Un volume LUKS doit être importé déchiffré.
 - **Fichier d'hibernation** (`hiberfil.sys`) : non pris en charge par Volatility 3 ; convertissez-le d'abord en image brute.
 - Les artefacts apparaissent dans **Artefacts** (arbre par catégorie, recherche plein texte), **Timeline** (histogramme cliquable) et **Enquête**.
 
 ## 5. Chasser
 
-- **Chasse avancée** : lancez les 38 hypothèses prêtes à l'emploi, ou écrivez vos requêtes en [7QL](7QL.md).
+- **Chasse avancée** : lancez les 48 hypothèses prêtes à l'emploi, ou écrivez vos requêtes en [7QL](7QL.md).
   ```
   processus | where Path ~ "\\appdata\\" and ParentName = "explorer.exe" | fields PID, Name, Path, CommandLine
   ```
@@ -113,6 +115,6 @@ La confiance (0 à 100 %) monte avec les preuves directes (famille identifiée, 
 | Symptôme | Cause probable | Solution |
 |---|---|---|
 | « Image mémoire Windows non reconnue » | Symboles du noyau introuvables (poste hors ligne, ancienne version de Windows) | Télécharger le pack de symboles Volatility et définir la variable d'environnement `VIGIE_VOL_SYMBOLS` vers son dossier |
-| Un `.elf` est traité comme une image disque | Format VirtualBox non reconnu | Renommer le fichier en `.mem` |
+| « Image mémoire Linux reconnue […] mais les symboles de ce noyau manquent » | Noyau absent du dépôt public (CentOS, Oracle Linux, noyau recompilé) ou poste hors ligne | Déposer le fichier de symboles (`.json.xz`) dans le dossier indiqué par le message, puis **Retraiter** |
 | La fenêtre ne s'ouvre pas | Microsoft Edge WebView2 absent | Installer « Microsoft Edge WebView2 Runtime » |
 | Export PDF impossible | Edge ou Chrome introuvable | Ouvrir le rapport HTML et l'imprimer en PDF |

@@ -4,11 +4,12 @@
 
 <h1 align="center">7at7utX</h1>
 <p align="center"><b>Memory. Malware. Truth.</b><br>
-Plateforme d'investigation numérique (DFIR) hors-ligne pour Windows : analyse de mémoire vive, détection de malwares, enquête automatique et rapports d'incident signés.</p>
+Plateforme d'investigation numérique (DFIR) hors-ligne, sous Windows : analyse de postes Windows et de machines Linux (mémoire vive et disques), détection de malwares, enquête automatique et rapports d'incident signés.</p>
 
 <p align="center">
   <a href="../../raw/main/7at7utX-Setup.exe"><b>⬇ Télécharger l'installeur</b></a> ·
   <a href="docs/GUIDE-UTILISATEUR.md">Guide d'utilisation</a> ·
+  <a href="docs/LINUX.md">Preuves Linux</a> ·
   <a href="docs/7QL.md">Langage de chasse 7QL</a> ·
   <a href="docs/VALIDATION.md">Résultats de validation</a>
 </p>
@@ -33,9 +34,9 @@ Plateforme d'investigation numérique (DFIR) hors-ligne pour Windows : analyse d
 
 ## En bref
 
-7at7utX analyse une **image mémoire** ou une **collecte disque** d'un poste Windows et répond à la question : *ce poste a-t-il été compromis, par quoi, depuis quand, et que faut-il faire ?*
+7at7utX analyse une **image mémoire** ou une **collecte disque** d'un poste Windows ou d'une machine Linux et répond à la question : *ce poste a-t-il été compromis, par quoi, depuis quand, et que faut-il faire ?*
 
-- **Tout reste sur votre poste.** Aucune donnée n'est envoyée à un service tiers ; l'outil fonctionne sans Internet (air-gap).
+- **Tout reste sur votre poste.** Aucune donnée n'est envoyée à un service tiers ; l'outil fonctionne sans Internet (air-gap). Seule exception, désactivable : les symboles du noyau de la machine analysée sont téléchargés s'ils manquent, ce qui révèle sa version, jamais son contenu.
 - **Une seule installation.** Volatility 3, les règles YARA et Sigma, le moteur de rapport et l'interface sont embarqués : rien d'autre à installer.
 - **Pour l'analyste comme pour la direction.** Le résultat est donné en clair (« Oui, ce poste a été piraté »), puis justifié preuve par preuve dans un rapport d'incident en 7 parties.
 
@@ -84,6 +85,12 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 - **Nature et confiance par processus** : *binaire malveillant*, *processus légitime injecté* (à traiter en mémoire, pas à supprimer), *chargeur*, *lancé par le malware*, *application exploitée*, *anomalie à confirmer* — chacun avec un niveau de confiance de 0 à 100 %.
 - **Extraction** des binaires et des régions injectées depuis l'image, hachés, sans écrire le code malveillant en clair sur le disque d'analyse.
 
+### Machines Linux (mémoire et disques)
+- **Disques** : ext2/3/4, XFS, Btrfs, LVM, RAID logiciel. Connexions SSH, comptes, sudo, journal systemd, cron, services, historiques, modules, binaires système modifiés.
+- **Mémoire** : processus, connexions, commandes tapées, programmes déguisés ou effacés du disque, shells inverses.
+- **Rootkits noyau** : modules cachés, appels système, fonctions (ftrace), filtres réseau et clavier détournés, avec le nom du module responsable.
+- Détails, limites et validation : [docs/LINUX.md](docs/LINUX.md).
+
 ### Enquête automatique (« pilote automatique »)
 - Part des processus les plus suspects, suit leur descendance, leurs connexions et l'infrastructure de l'attaquant, et reconstitue la chaîne d'attaque.
 - Ne propage pas la suspicion aux enfants ordinaires d'un processus légitime injecté (explorateur, navigateur), ni au trafic web normal.
@@ -92,7 +99,7 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 
 ### Chasse et détection
 - **7QL**, langage de chasse en pipeline (dans l'esprit de KQL/SPL), en lecture seule sur tous les artefacts d'un cas — [documentation](docs/7QL.md).
-- **38 hypothèses de chasse** prêtes à l'emploi (injection, persistance, mouvement latéral, accès aux identifiants, exfiltration…), associées à MITRE ATT&CK.
+- **48 hypothèses de chasse** prêtes à l'emploi (injection, persistance, mouvement latéral, accès aux identifiants, exfiltration…), associées à MITRE ATT&CK.
 - **Moteur Sigma** : règles intégrées + paquet SigmaHQ (≈ 2 100 règles Windows) appliqués aux journaux et aux processus issus de la mémoire.
 - **Une trentaine de détections heuristiques** : effacement de journaux, PowerShell encodé, LOLBins, dump de LSASS, suppression des clichés VSS, timestomping…
 - **IOC et YARA** sur tous les fichiers collectés ; chasse sur plusieurs cas.
@@ -125,6 +132,7 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 | Source | Contenu exploité |
 |---|---|
 | Image mémoire Windows (`.mem`, `.vmem`, `.raw`, `.dmp`, `.lime`, core dump VirtualBox/QEMU `.elf`, VMware `.vmsn`/`.vmss`) | Processus, injections, réseau, familles, configuration C2, handles, services |
+| Image mémoire Linux (raw, LiME, ELF, VMware, AVML) | Processus, réseau, historique bash, modules et tables du noyau, rootkits |
 | Journaux `.evtx` | Connexions, services, tâches, PowerShell 4103/4104, Sysmon, Defender… |
 | Registre (SYSTEM, SOFTWARE, SAM, NTUSER.DAT, Amcache…) | ShimCache, Amcache, BAM, UserAssist, USB, persistance, MRU |
 | `$MFT`, `$UsnJrnl`, Prefetch, LNK, Jump Lists, Corbeille | Fichiers (y compris supprimés), exécutions, timestomping, chiffrement de masse |
@@ -132,7 +140,8 @@ Le guide complet est dans [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md)
 | SRUM, tâches planifiées, WMI, BITS, historique PowerShell | Exfiltration, persistance furtive, commandes tapées |
 | Messagerie (`.eml`, `.msg`, `.mbox`, `.pst`) | Chaîne Received, SPF/DKIM/DMARC, pièces jointes, hameçonnage |
 | Serveurs web (Apache, IIS, nginx, Tomcat) | sqlmap, injection de commande, webshells |
-| Linux, macOS, Microsoft 365, Entra ID, Google Workspace | Connexions, persistance, règles de boîte, consentements OAuth |
+| Disques Linux (ext2/3/4, XFS, Btrfs, LVM, RAID logiciel) | Journaux, comptes, SSH, sudo, persistance, paquets, inventaire des fichiers |
+| macOS, Microsoft 365, Entra ID, Google Workspace | Connexions, persistance, règles de boîte, consentements OAuth |
 | Images disque : E01/Ex01, VMDK, VHD, VHDX, VDI, QCOW2, raw (`.dd`, `.img`, `.001` découpé, ou sans extension) | Extraction par profil ou par cibles KAPE |
 | Archives : ZIP, 7z, RAR/RAR5, tar, gz, bz2, xz — protégées par mot de passe et imbriquées comprises | Ouvertes automatiquement ; les images mémoire et disque qu'elles contiennent sont analysées |
 
@@ -157,14 +166,17 @@ Les résultats ci-dessous sont publiés tels qu'ils ont été mesurés, y compri
 | WannaCry (Windows 7) | ❌ Manqué : l'échantillon est signalé « suspect » mais n'atteint pas le seuil |
 | Alina (Windows 7) | ❌ Manqué : le processus est signalé « suspect » mais n'atteint pas le seuil |
 
-Ces échecs sont la priorité de la prochaine version (voir [Limites connues](#limites-connues)).
+Ces échecs ne sont pas encore corrigés (voir [Limites connues](#limites-connues)).
+
+**Mémoires Linux infectées** — jeu CrySyS, 55 images portant chacune un rootkit noyau réel : 50 identifiés et nommés, 5 signalés comme activité suspecte, aucun manqué. Les règles ont été ajustées sur ces images (4 n'étaient pas signalés au premier passage) : ce n'est **pas** un taux attendu sur un rootkit inconnu.
 
 ## Limites connues
 
 - **Réglages encore trop prudents sur des attaques inconnues** : un binaire lancé depuis le profil utilisateur ou le Bureau peut rester au stade « suspect ». Consultez toujours la liste des processus suspects, pas seulement le verdict.
 - **Familles reconnues par signature** : 7 familles seulement ; les autres ne sont détectées que par leur comportement.
 - **Windows XP** : seuls les symboles du noyau de XP SP2 x86 sont inclus ; pour les autres versions, fournir le pack de symboles Volatility (variable `VIGIE_VOL_SYMBOLS`). Pas d'analyse réseau sur XP.
-- **Core dumps VirtualBox (`.elf`)** : renommer le fichier en `.mem` avant l'import.
+- **Mémoire Linux** : les symboles du noyau exact sont nécessaires. Ils sont téléchargés pour la plupart des noyaux Debian et Ubuntu ; pour CentOS et Oracle Linux, il faut les fournir. Format AVML non testé sur une image réelle.
+- **Disques Linux** : volumes LUKS non déchiffrés ; comparaison des binaires aux paquets pour Debian/Ubuntu seulement.
 - **Un seul compte dans la version installée** : la création d'autres comptes analystes depuis l'interface n'est pas encore disponible.
 - **Non validé en conditions réelles** : collecte en administrateur et actions de réponse de l'agent, images E01, exports cloud réels.
 
@@ -176,7 +188,7 @@ Ces échecs sont la priorité de la prochaine version (voir [Limites connues](#l
 | Mémoire vive | 8 Go | 16 Go et plus (l'analyse d'une image de 8 Go en utilise une partie) |
 | Disque | 2 Go pour l'application | Espace libre ≥ 2 × la taille des images analysées |
 | Composant | Microsoft Edge WebView2 (présent sur Windows 10/11 à jour) | |
-| Réseau | Aucun | Internet facultatif : symboles noyau Microsoft pour des versions de Windows récentes |
+| Réseau | Aucun | Internet facultatif : symboles du noyau, pour des versions de Windows récentes et pour la mémoire Linux |
 
 ## Vérifier l'installeur
 

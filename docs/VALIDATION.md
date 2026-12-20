@@ -33,6 +33,10 @@ Sources : images de l'Université de Saragosse (cours *malware memory forensics*
 1. **Seuils trop prudents** sur des attaques inconnues : un exécutable lancé depuis le profil ou le Bureau, avec code chargé sans fichier ou des processus enfants, doit pouvoir conclure.
 2. **Peu de familles reconnues par signature** : Zeus, WannaCry et Alina ne le sont pas ; les mutex de famille ne sont pas exploités.
 3. **Windows XP** : symboles à fournir, pas d'analyse réseau ; la règle « parent inattendu » doit tenir compte de la version de Windows.
-4. **Core dumps VirtualBox `.elf`** non reconnus à l'import (contournement : renommer en `.mem`).
+4. **Core dumps VirtualBox `.elf`** non reconnus à l'import : corrigé dans la version 0.1.3.
 
 Une version corrigée sera mesurée sur un **nouveau** lot d'images jamais vues : corriger puis re-mesurer sur ces trois images ne prouverait rien.
+
+## 3. Preuves Linux — 20 décembre 2026
+
+Disques et mémoires Linux, dont 55 mémoires infectées par un rootkit réel : méthode, résultats et limites dans [LINUX.md](LINUX.md#validation).

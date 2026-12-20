@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 0.1.4 — 20 décembre 2026
+- **Disques Linux** : ext2/3/4, XFS, Btrfs, LVM et RAID logiciel. Journaux, comptes, SSH, sudo, persistance, paquets, binaires système modifiés.
+- **Mémoire Linux** : processus, connexions, commandes tapées, modules et tables du noyau ; symboles du noyau téléchargés automatiquement quand ils existent.
+- **Rootkits noyau Linux** : modules cachés et détournements, avec le nom du module responsable. Testé sur 55 mémoires réellement infectées (voir [docs/LINUX.md](docs/LINUX.md#validation)).
+- **Programmes déguisés** : nom presque identique à un outil système, fichier renommé et déplacé après son lancement.
+- **10 nouvelles hypothèses de chasse** pour Linux (48 au total).
+- L'installeur affiche désormais son vrai numéro de version dans Windows.
+
 ## 0.1.3 — 14 décembre 2026
 - **Archives** : ZIP, 7z, RAR/RAR5, tar, gz, bz2, xz, y compris protégées par mot de passe et imbriquées (3 niveaux).
 - **Mot de passe** : champ dans l'écran d'import, recherche automatique dans un fichier `password.txt` livré avec l'archive, essai de `infected` ; « Retraiter » le demande en cas d'échec.
