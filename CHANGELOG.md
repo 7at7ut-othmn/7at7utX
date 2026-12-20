@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 0.1.7 — 20 décembre 2026
+- **Rapports** : ils s'ouvrent dans l'application avec un bouton **Retour** (aussi : Échap, « précédent » de la souris), **Imprimer** et **Télécharger**. Avant, le rapport remplaçait l'application, sans moyen de revenir.
+- **Téléchargements** : ils étaient bloqués sans message dans la fenêtre de l'application (rapports, exports, sauvegardes).
+- **Onglet Rapports** : il plantait à l'ouverture ; la liste des rapports, la sauvegarde du cas et le rapport d'incident complet s'affichent de nouveau.
+
+## 0.1.6 — 20 décembre 2026
+- **Mémoire VMware** : un `.vmem` de plus de 3 Go importé sans son `.vmsn` ou `.vmss` est maintenant lu correctement. Avant, presque rien n'en était extrait.
+- **Verdict** : si une image mémoire est illisible, le résultat est « Impossible de conclure ». Les versions précédentes pouvaient afficher « Aucun signe de piratage » : **retraitez les images mémoire dont l'analyse avait échoué ou donné très peu d'éléments.**
+
 ## 0.1.5 — 20 décembre 2026
 - **Mot de passe oublié** : bouton sur la page de connexion. Un code à usage unique s'ouvre dans la session Windows et permet de choisir un nouveau mot de passe, sans perdre les cas. La double authentification reste demandée si elle est activée.
 - **Empreinte SHA-256 à l'import** : l'écran distingue désormais le calcul de l'empreinte d'une vérification, et le guide explique ce qui est comparé selon le type de preuve.

@@ -54,7 +54,7 @@ L'empreinte SHA-256 identifie le contenu d'un fichier : un seul octet modifié l
 2. **Preuves › Ajouter** : choisissez l'image (`.mem`, `.vmem`, `.raw`, `.dmp`, `.lime`).
    - Les images mémoire **Linux** s'importent de la même façon ; le système est reconnu automatiquement (voir [LINUX.md](LINUX.md)).
    - Les core dumps VirtualBox (`.elf`) et les états VMware (`.vmsn`, `.vmss`) sont acceptés tels quels.
-   - VMware : gardez le `.vmsn` ou `.vmss` avec le `.vmem`, sous le même nom, dans un même ZIP ou dans le même dossier (import par chemin). Sans lui, l'analyse peut échouer ou être incomplète.
+   - VMware : gardez le `.vmsn` ou `.vmss` avec le `.vmem`, sous le même nom, dans un même ZIP ou dans le même dossier (import par chemin). S'il manque, la carte de la mémoire est reconstruite : gardez alors l'extension `.vmem`.
    - Un fichier d'empreintes livré dans la même archive que l'acquisition (`hash.txt`, `*.md5`, `*.sha1`) est vérifié automatiquement.
 3. Le traitement démarre seul. Comptez quelques minutes pour une image de 2 à 8 Go.
    - Pendant l'envoi, une barre de 0 à 100 % indique l'avancement et le temps restant, puis le calcul de l'empreinte.
@@ -109,6 +109,8 @@ La confiance (0 à 100 %) monte avec les preuves directes (famille identifiée, 
 - **Palette de commandes** : `Ctrl+K`.
 
 ## 6. Produire le rapport
+
+Le rapport s'ouvre dans l'application. **← Retour** (ou la touche Échap) ramène à la page précédente ; **Imprimer** et **Télécharger** sont à côté.
 
 **Rapport › Générer** : HTML, PDF ou Word.
 

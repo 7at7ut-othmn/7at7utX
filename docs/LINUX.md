@@ -31,6 +31,10 @@ Formats : raw, LiME, ELF core, VMware, AVML. Sont extraits : processus (y compri
 | programme déguisé | nom à un caractère d'un outil système (`nettstat`), fichier renommé et déplacé après son lancement, faux thread du noyau |
 | shell inverse, shell lancé par un serveur web, programme temporaire ou sans fichier, bibliothèque injectée | processus, connexions et environnement |
 
+**VMware.** Un `.vmem` de plus de 3 Go ne se lit correctement qu'avec la carte de la mémoire, contenue dans le `.vmsn` ou `.vmss`. Si ce fichier manque, la carte est reconstruite d'après la taille de l'image. Gardez l'extension `.vmem` : c'est elle qui déclenche cette reconstruction.
+
+**Image illisible.** Si la liste des processus ne peut pas être lue, la preuve est marquée en échec et le résultat est « Impossible de conclure », jamais « aucun signe de piratage ».
+
 **Symboles.** Volatility a besoin des symboles du noyau exact de la machine. Ordre de recherche :
 
 1. `VIGIE_VOL_SYMBOLS`, puis `<données>/symbols/linux` ;
